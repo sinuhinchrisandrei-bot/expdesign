@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CASE FILE NO. 2026: CLASSIFIED INTEL</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background-color: #050505;
+            color: #00ff66;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .terminal-container {
+            width: 90%;
+            max-width: 850px;
+            max-height: 85vh;
+            background: #0a0a0a;
+            border: 2px solid #00ff66;
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.3);
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+            overflow-y: auto;
+        }
+
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #00ff66;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .timer-box {
+            color: #ff3333;
+            font-weight: bold;
+        }
+
+        .content-area {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            text-align: justify;
+            white-space: pre-wrap;
+        }
+
+        .footer-hint {
+            font-size: 0.8rem;
+            color: #888;
+            border-top: 1px dashed #333;
+            padding-top: 10px;
+        }
+
+        /* Dynamic Pop-up Windows */
+        .windows-popup {
+            position: absolute;
+            width: 320px;
+            background: #ece9d8;
+            border: 3px solid #0055ea;
+            box-shadow: 4px 4px 15px rgba(0,0,0,0.8);
+            font-family: Tahoma, Arial, sans-serif;
+            color: #000;
+            z-index: 9999;
+            display: none;
+        }
+
+        .windows-titlebar {
+            background: linear-gradient(to right, #0055ea, #2680eb);
+            color: white;
+            padding: 5px 8px;
+            font-weight: bold;
+            font-size: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .windows-body {
+            padding: 15px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .warning-icon {
+            font-size: 2rem;
+            color: #d9534f;
+            font-weight: bold;
+            border: 2px solid #d9534f;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .windows-text {
+            font-size: 0.75rem;
+            line-height: 1.3;
+        }
+
+        .windows-buttons {
+            background: #f0f0f0;
+            padding: 8px;
+            text-align: center;
+            border-top: 1px solid #ccc;
+        }
+
+        .win-btn {
+            background: #e1ceed;
+            border: 1px solid #7f9db9;
+            padding: 3px 15px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .win-btn:hover {
+            background: #b8cfe5;
+        }
+
+        .glitch {
+            animation: shake 0.15s infinite;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(2px, 2px) rotate(0deg); }
+            25% { transform: translate(-2px, -1px) rotate(0.5deg); }
+            50% { transform: translate(1px, -2px) rotate(-0.5deg); }
+            75% { transform: translate(-1px, 2px) rotate(0deg); }
+            100% { transform: translate(2px, 1px) rotate(0.5deg); }
+        }
+    </style>
+</head>
+<body id="main-body">
+
+    <div class="terminal-container" id="terminal">
+        <div class="header-bar">
+            <span>[SYS_FILE: CASE_NO_2026_EXPDESIGN]</span>
+            <span class="timer-box">TIME REMAINING: <span id="time">55</span>s</span>
+        </div>
+        <div class="content-area" id="text-content">I designed this portfolio as a classified case file not simply to make it visually distinctive, but to embody the process of doing philosophy itself. Philosophy requires us to question what we encounter, look beyond appearances, examine different perspectives, and connect individual pieces of information to form a deeper understanding. The classified format, codes, hidden QR codes, and puzzles reflect this process by inviting the viewer to investigate rather than simply read. In this way, the design itself becomes an experience of questioning, discovering, and reflecting.
+
+The fragmented structure of the portfolio also reflects the holistic view of the human person. A person cannot be fully understood through a single achievement, experience, or characteristic. The essays, reflections, activities, struggles, and accomplishments presented throughout the portfolio represent different pieces of who I am. When these pieces are connected, they create a more complete picture of the person behind the work.
+
+The dark and raw aesthetic further represents the reality behind the finished output: the sleepless nights, academic pressure, overwhelming workload, uncertainty, and moments of struggle that accompanied the process. These experiences were not merely obstacles; they became opportunities to question, reflect, and understand myself more deeply. In this sense, the portfolio reflects the philosophical search for meaning—not only asking what I have accomplished, but also asking what these experiences mean and how they have shaped the person I am becoming.
+
+Ultimately, this portfolio is more than a collection of school requirements. It is a philosophical record of becoming. Every hidden element represents something that requires discovery, every reflection represents a moment of questioning, and every section contributes to a larger understanding of myself. Just as philosophy encourages us to look beyond the surface and make sense of our existence, this portfolio asks its viewer to look beyond the pages and discover the person, experiences, and meaning behind them.</div>
+        <div class="footer-hint">
+            // WARNING: SECURE SESSION WILL TERMINATE AUTOMATICALLY UPON TIMER EXPIRATION. READ CAREFULLY.
+        </div>
+    </div>
+
+    <script>
+        let timeLeft = 55;
+        const timerElement = document.getElementById('time');
+        const terminal = document.getElementById('terminal');
+        const body = document.getElementById('main-body');
+
+        // Web Audio API to create a realistic oscillating emergency siren sound
+        function playSirenSound() {
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            
+            // Create oscillator for siren wail
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+
+            osc.type = 'sawtooth';
+            
+            // Loop fluctuating frequencies to mimic an emergency siren (up and down)
+            let startTime = audioCtx.currentTime;
+            let duration = 8.0; // Play for 8 seconds
+
+            osc.frequency.setValueAtTime(400, startTime);
+            for (let i = 0; i < 12; i++) {
+                let t = startTime + (i * 0.6);
+                osc.frequency.linearRampToValueAtTime(850, t + 0.3);
+                osc.frequency.linearRampToValueAtTime(400, t + 0.6);
+            }
+
+            gainNode.gain.setValueAtTime(0.2, startTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + duration);
+
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            osc.start(startTime);
+            osc.stop(startTime + duration);
+        }
+
+        const countdown = setInterval(() => {
+            timeLeft--;
+            timerElement.textContent = timeLeft;
+
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                terminal.classList.add('glitch');
+                body.style.backgroundColor = '#2a0000';
+                
+                // Trigger emergency siren sound
+                playSirenSound();
+
+                // Spawning multiple pop-ups rapidly across the screen
+                let spawnCount = 0;
+                const spamInterval = setInterval(() => {
+                    createPopUp();
+                    spawnCount++;
+                    if (spawnCount > 20) {
+                        clearInterval(spamInterval);
+                    }
+                }, 150);
+            }
+        }, 1000);
+
+        function createPopUp() {
+            const popup = document.createElement('div');
+            popup.className = 'windows-popup';
+            
+            // Random positioning on screen
+            const randomX = Math.random() * (window.innerWidth - 350);
+            const randomY = Math.random() * (window.innerHeight - 200);
+            popup.style.left = `${randomX}px`;
+            popup.style.top = `${randomY}px`;
+            popup.style.display = 'block';
+
+            const warningMessages = [
+                "CRITICAL ALERT: Unauthorized philosophical breach!",
+                "WARNING: Deep existential overload detected in sector 2026.",
+                "TROJAN.Win32.RawTruthAndSleeplessNights found!",
+                "SYSTEM LOCK: You cannot escape the record of becoming.",
+                "ALERT: Blood, sweat, and tears container overflow!"
+            ];
+            const randomMsg = warningMessages[Math.floor(Math.random() * warningMessages.length)];
+
+            popup.innerHTML = `
+                <div class="windows-titlebar">
+                    <span>Emergency Warning [Code ${Math.floor(Math.random()*9000)+1000}]</span>
+                    <span>[X]</span>
+                </div>
+                <div class="windows-body">
+                    <div class="warning-icon">!</div>
+                    <div class="windows-text">${randomMsg}</div>
+                </div>
+                <div class="windows-buttons">
+                    <button class="win-btn" onclick="this.closest('.windows-popup').style.display='none'; createPopUp(); createPopUp();">ACKNOWLEDGE</button>
+                </div>
+            `;
+
+            body.appendChild(popup);
+        }
+    </script>
+</body>
+</html>
